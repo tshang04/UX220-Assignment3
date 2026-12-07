@@ -32,6 +32,120 @@
   </script>
 
   <style>
+  .portfolio-section {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 45px;
+    align-items: center;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 60px 35px;
+  }
+
+  .portfolio-intro h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color:#e4eb54; 
+  }
+
+  .portfolio-intro p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .project-box {
+    position: relative;
+    display: block;
+    height: 210px;
+    overflow: hidden;
+    border-radius: 12px;
+    text-decoration: none;
+    background: #e5e5e5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .project-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .project-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .project-box:hover img {
+    transform: scale(1.05);
+  }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+    color: white;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.85),
+      rgba(0, 0, 0, 0.05)
+    );
+  }
+
+  .project-overlay h2 {
+    font-size: 1.25rem;
+    margin: 0 0 5px;
+  }
+
+  .project-overlay p {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .project-box:focus-visible {
+    outline: 4px solid #3182ce;
+    outline-offset: 4px;
+  }
+
+  /* Responsive layout for smaller screens */
+  @media (max-width: 800px) {
+    .portfolio-section {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding: 35px 20px;
+    }
+
+    .portfolio-intro h1 {
+      font-size: 2.2rem;
+    }
+
+    .project-box {
+      height: 170px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-box {
+      height: 210px;
+    }
+  } 
+
     * {
       scroll-behavior: smooth;
       box-sizing: border-box;
@@ -210,11 +324,11 @@
       }
     }
   </style>
-</head>
+</head> 
 
 <body>
 
-  <main class="portfolio max-w-6xl mx-auto my-8 shadow-2xl">
+  <main class="portfolio w-full min-h-screen"> 
 
     <!-- NAVIGATION -->
     <nav aria-label="Main navigation"
@@ -233,126 +347,85 @@
       </div>
     </nav>
 
-    <!-- HOME / HERO -->
-    <section id="home"
-      class="grid grid-cols-1 md:grid-cols-3 gap-7 p-8 md:p-10">
+    
+<!-- PROJECT PORTFOLIO SECTION -->
+<section class="portfolio-section">
 
-      <header class="flex flex-col justify-center">
-        <p class="text-lemon text-5xl font-bold font-display mb-3">
-          Hey There!
-        </p>
+  <!-- LEFT SIDE: INTRODUCTION TEXT -->
+  <div class="portfolio-intro">
+    <h1>My Portfolio</h1>
 
-        <h1 class="text-2xl leading-tight mb-3">
-          I'm Thomas,<br>
-          UX/UI Designer
-        </h1>
+    <p>
+      Welcome to my portfolio! Here you can explore some of the
+      assignments and projects I have completed throughout my
+      studies. Each project demonstrates different skills,
+      creativity, and experience with website design and development.
+    </p>
 
-        <p class="text-lemon italic text-sm leading-relaxed">
-          Using empathy, curiosity, and design to find simple and
-          effective solutions to complex problems.
-        </p>
+    <p>
+      These projects showcase my ability to organize information,
+      create visual layouts, work with different colours and styles,
+      and develop websites using HTML and CSS.
+    </p>
+  </div>
 
-        <p class="text-sm text-gray-400 mt-6">
-          Welcome to my creative portfolio.
-        </p>
+  <!-- RIGHT SIDE: FOUR CLICKABLE PROJECT BOXES -->
+  <div class="project-grid">
 
-        <a href="#projects"
-          class="inline-block mt-6 text-lemon underline text-sm">
-          Explore my work →
-        </a>
-      </header>
-
-      <!-- PROJECT PREVIEWS -->
-      <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-        <a href="#project1"
-          aria-label="View mobile app design project"
-          class="project coral-bg">
-          <div class="shape"></div>
-
-          <div class="phone">
-            <div class="phone-screen">
-              <h4>Discover</h4>
-              <div class="bg-coral p-4 rounded-lg text-xs">
-                Welcome!
-              </div>
-              <p>Explore new experiences</p>
-              <p>Discover something different.</p>
-              <div class="mock-button">Get started</div>
-            </div>
-          </div>
-
-          <span class="project-info">01 / Mobile App</span>
-        </a>
-
-        <a href="#project2"
-          aria-label="View dashboard design project"
-          class="project teal-bg">
-          <div class="shape"></div>
-
-          <div class="phone">
-            <div class="phone-screen teal-screen">
-              <h4>Dashboard</h4>
-              <div class="grid grid-cols-3 gap-2 mt-5">
-                <div class="bg-yellow-300 h-5 rounded"></div>
-                <div class="bg-pink-300 h-5 rounded"></div>
-                <div class="bg-green-300 h-5 rounded"></div>
-                <div class="bg-pink-300 h-5 rounded"></div>
-                <div class="bg-yellow-300 h-5 rounded"></div>
-                <div class="bg-green-300 h-5 rounded"></div>
-              </div>
-              <p class="mt-5">Your activity</p>
-              <p>Manage your preferences</p>
-            </div>
-          </div>
-
-          <span class="project-info">02 / Dashboard</span>
-        </a>
-
-        <a href="#project3"
-          aria-label="View user research project"
-          class="project yellow-bg">
-          <div class="shape"></div>
-
-          <div class="relative z-10 flex gap-3">
-            <div class="bg-white rounded-xl shadow-lg p-4 w-28 text-gray-800">
-              <p class="font-bold text-xs">Research</p>
-              <div class="h-20 bg-orange-200 rounded my-3"></div>
-              <p class="text-xs">User interviews</p>
-              <p class="text-xs">Insights</p>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-4 w-28 text-gray-800">
-              <p class="font-bold text-xs">Preferences</p>
-              <p class="text-xs mt-5">Design goals</p>
-              <p class="text-xs mt-3">Accessibility</p>
-              <p class="text-xs mt-3">Usability</p>
-            </div>
-          </div>
-
-          <span class="project-info">03 / User Research</span>
-        </a>
-
-        <a href="#project4"
-          aria-label="View website design project"
-          class="project blue-bg">
-          <div class="shape"></div>
-
-          <div class="phone">
-            <div class="phone-screen">
-              <h4>KULTUR</h4>
-              <div class="h-24 bg-gray-300 rounded my-5"></div>
-              <p>Explore creativity.</p>
-              <p>Discover new inspiration.</p>
-              <div class="mock-button">Learn more</div>
-            </div>
-          </div>
-
-          <span class="project-info">04 / Website Design</span>
-        </a>
-
+    <!-- PROJECT 1: ASSIGNMENT 2 -->
+    <a href="#" class="project-box" target="_blank"
+       rel="noopener noreferrer">
+      <img
+        src="images/assignment2.webp"
+        alt="Preview of Assignment 2, featuring piano and swimming lesson experiences"
+      >
+      <div class="project-overlay">
+        <h2>Assignment 2</h2>
+        <p>Personal Experiences</p>
       </div>
-    </section>
+    </a>
+
+    <!-- PROJECT 2: ASSIGNMENT 1 -->
+    <a href="#" class="project-box" target="_blank"
+       rel="noopener noreferrer">
+      <img
+        src="images/assignment1.webp"
+        alt="Preview of Assignment 1, featuring occupational, health, social, and financial goals"
+      >
+      <div class="project-overlay">
+        <h2>Assignment 1</h2>
+        <p>Personal Goals and Experiences</p>
+      </div>
+    </a>
+
+    <!-- PROJECT 3: THE MICHAEL MOVIE -->
+    <a href="#" class="project-box" target="_blank"
+       rel="noopener noreferrer">
+      <img
+        src="images/michael-movie.png"
+        alt="Preview of The MICHAEL Movie website with colourful text and backgrounds"
+      >
+      <div class="project-overlay">
+        <h2>The MICHAEL Movie</h2>
+        <p>Movie Review Website</p>
+      </div>
+    </a>
+
+    <!-- PROJECT 4: SHADOW OF DOUBT -->
+    <a href="#" class="project-box" target="_blank"
+       rel="noopener noreferrer">
+      <img
+        src="images/shadow-of-doubt.png"
+        alt="Preview of Shadow of Doubt book review website"
+      >
+      <div class="project-overlay">
+        <h2>Shadow of Doubt</h2>
+        <p>Book Review Website</p>
+      </div>
+    </a>
+
+  </div>
+</section>
 
     <!-- ABOUT -->
     <section id="about" class="px-8 md:px-10 py-14 border-t border-gray-700">
