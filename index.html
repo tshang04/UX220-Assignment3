@@ -1,1 +1,602 @@
 Start here to replace this in AI
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Thomas Shang | UX/UI Designer</title>
+  <meta name="description" content="Thomas' UX/UI design portfolio showcasing creative digital projects, user research and design solutions.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          colors: {
+            coral: '#ff9292',
+            lemon: '#e4eb54',
+            teal: '#5998a4',
+            cream: '#f7f4ef',
+            ink: '#222222'
+          },
+          fontFamily: {
+            sans: ['Arial', 'Helvetica', 'sans-serif'],
+            display: ['Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eef1f2;
+      color: #222;
+      font-family: Arial, sans-serif;
+      transition: background .3s, color .3s;
+    }
+
+    .portfolio {
+      background: #222;
+      color: #f7f4ef;
+    }
+
+    .project {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .3s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+    }
+
+    .coral-bg {
+      background: #ff9292;
+    }
+
+    .teal-bg {
+      background: #5998a4;
+    }
+
+    .yellow-bg {
+      background: #ffdfad;
+    }
+
+    .blue-bg {
+      background: #55758b;
+    }
+
+    .shape {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-bottom: 230px solid #f7f4ef;
+      transform: rotate(25deg);
+    }
+
+    .phone {
+      position: relative;
+      z-index: 2;
+      width: 145px;
+      height: 255px;
+      background: #171717;
+      border: 5px solid #101010;
+      border-radius: 23px;
+      padding: 9px;
+      box-shadow: 0 15px 25px #0004;
+      transform: rotate(-10deg);
+    }
+
+    .phone-screen {
+      height: 100%;
+      border-radius: 12px;
+      background: #fff;
+      color: #222;
+      padding: 13px 8px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .phone-screen.teal-screen {
+      background: #063e4a;
+      color: white;
+    }
+
+    .phone-screen h4 {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .phone-screen p {
+      font-size: 9px;
+      margin: 8px 0;
+    }
+
+    .mock-button {
+      background: #ff9292;
+      padding: 8px;
+      border-radius: 8px;
+      color: #222;
+      font-size: 10px;
+      margin-top: 18px;
+    }
+
+    .nav-link {
+      color: inherit;
+      text-decoration: none;
+      font-size: 13px;
+      opacity: .8;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      opacity: 1;
+      color: #e4eb54;
+    }
+
+    .section-title {
+      font-family: Georgia, serif;
+      color: #e4eb54;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .content-card {
+      background: #303030;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #484848;
+    }
+
+    .project-info {
+      position: absolute;
+      z-index: 3;
+      bottom: 12px;
+      left: 12px;
+      background: #222e;
+      color: white;
+      padding: 8px 13px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #e4eb54;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      body {
+        background: #eef1f2;
+        color: #222;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #15191c;
+        color: #f7f4ef;
+      }
+
+      .portfolio {
+        background: #1c2024;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .project {
+        min-height: 260px;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="portfolio max-w-6xl mx-auto my-8 shadow-2xl">
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Main navigation"
+      class="flex flex-wrap justify-between items-center gap-4 px-8 py-6 border-b border-gray-700">
+
+      <a href="#home" class="text-xl font-bold text-lemon">
+        Thomas Shang. 
+      </a>
+
+      <div class="flex flex-wrap gap-5">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HOME / HERO -->
+    <section id="home"
+      class="grid grid-cols-1 md:grid-cols-3 gap-7 p-8 md:p-10">
+
+      <header class="flex flex-col justify-center">
+        <p class="text-lemon text-5xl font-bold font-display mb-3">
+          Hey There!
+        </p>
+
+        <h1 class="text-2xl leading-tight mb-3">
+          I'm Thomas,<br>
+          UX/UI Designer
+        </h1>
+
+        <p class="text-lemon italic text-sm leading-relaxed">
+          Using empathy, curiosity and design to find simple and
+          effective solutions to complex problems.
+        </p>
+
+        <p class="text-sm text-gray-400 mt-6">
+          Welcome to my creative portfolio.
+        </p>
+
+        <a href="#projects"
+          class="inline-block mt-6 text-lemon underline text-sm">
+          Explore my work →
+        </a>
+      </header>
+
+      <!-- PROJECT PREVIEWS -->
+      <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <a href="#project1"
+          aria-label="View mobile app design project"
+          class="project coral-bg">
+          <div class="shape"></div>
+
+          <div class="phone">
+            <div class="phone-screen">
+              <h4>Discover</h4>
+              <div class="bg-coral p-4 rounded-lg text-xs">
+                Welcome!
+              </div>
+              <p>Explore new experiences</p>
+              <p>Discover something different.</p>
+              <div class="mock-button">Get started</div>
+            </div>
+          </div>
+
+          <span class="project-info">01 / Mobile App</span>
+        </a>
+
+        <a href="#project2"
+          aria-label="View dashboard design project"
+          class="project teal-bg">
+          <div class="shape"></div>
+
+          <div class="phone">
+            <div class="phone-screen teal-screen">
+              <h4>Dashboard</h4>
+              <div class="grid grid-cols-3 gap-2 mt-5">
+                <div class="bg-yellow-300 h-5 rounded"></div>
+                <div class="bg-pink-300 h-5 rounded"></div>
+                <div class="bg-green-300 h-5 rounded"></div>
+                <div class="bg-pink-300 h-5 rounded"></div>
+                <div class="bg-yellow-300 h-5 rounded"></div>
+                <div class="bg-green-300 h-5 rounded"></div>
+              </div>
+              <p class="mt-5">Your activity</p>
+              <p>Manage your preferences</p>
+            </div>
+          </div>
+
+          <span class="project-info">02 / Dashboard</span>
+        </a>
+
+        <a href="#project3"
+          aria-label="View user research project"
+          class="project yellow-bg">
+          <div class="shape"></div>
+
+          <div class="relative z-10 flex gap-3">
+            <div class="bg-white rounded-xl shadow-lg p-4 w-28 text-gray-800">
+              <p class="font-bold text-xs">Research</p>
+              <div class="h-20 bg-orange-200 rounded my-3"></div>
+              <p class="text-xs">User interviews</p>
+              <p class="text-xs">Insights</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-4 w-28 text-gray-800">
+              <p class="font-bold text-xs">Preferences</p>
+              <p class="text-xs mt-5">Design goals</p>
+              <p class="text-xs mt-3">Accessibility</p>
+              <p class="text-xs mt-3">Usability</p>
+            </div>
+          </div>
+
+          <span class="project-info">03 / User Research</span>
+        </a>
+
+        <a href="#project4"
+          aria-label="View website design project"
+          class="project blue-bg">
+          <div class="shape"></div>
+
+          <div class="phone">
+            <div class="phone-screen">
+              <h4>KULTUR</h4>
+              <div class="h-24 bg-gray-300 rounded my-5"></div>
+              <p>Explore creativity.</p>
+              <p>Discover new inspiration.</p>
+              <div class="mock-button">Learn more</div>
+            </div>
+          </div>
+
+          <span class="project-info">04 / Website Design</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="px-8 md:px-10 py-14 border-t border-gray-700">
+      <h2 class="section-title">About Me.</h2>
+
+      <div class="max-w-3xl">
+        <p class="text-gray-200 leading-relaxed">
+          Hello! I'm Thomas, a UX/UI designer interested in creating
+          digital experiences that are visually appealing, accessible
+          and easy to use. 
+        </p>
+
+        <p class="text-gray-400 leading-relaxed mt-4">
+          My design approach combines creativity, research and
+          problem-solving. I believe good design should make technology
+          more understandable and enjoyable for everyone.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="px-8 md:px-10 py-12 border-t border-gray-700">
+      <h2 class="section-title">Selected Projects.</h2>
+
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <article id="project1" class="content-card">
+          <p class="text-lemon text-xs mb-3">PROJECT 01</p>
+          <h3 class="text-xl font-bold mb-3">Mobile App Design</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            A mobile application concept focused on creating a
+            straightforward and enjoyable user experience.
+          </p>
+          <p class="text-gray-400 text-xs mt-4">
+            Skills: Wireframing, UI Design, Prototyping
+          </p>
+        </article>
+
+        <article id="project2" class="content-card">
+          <p class="text-lemon text-xs mb-3">PROJECT 02</p>
+          <h3 class="text-xl font-bold mb-3">Dashboard Design</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            A dashboard concept that organizes information into
+            an accessible and easy-to-understand interface.
+          </p>
+          <p class="text-gray-400 text-xs mt-4">
+            Skills: Information Architecture, Visual Design
+          </p>
+        </article>
+
+        <article id="project3" class="content-card">
+          <p class="text-lemon text-xs mb-3">PROJECT 03</p>
+          <h3 class="text-xl font-bold mb-3">User Research</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            A research-focused project exploring user needs,
+            preferences and potential improvements to a digital product.
+          </p>
+          <p class="text-gray-400 text-xs mt-4">
+            Skills: User Research, Empathy, Analysis
+          </p>
+        </article>
+
+        <article id="project4" class="content-card">
+          <p class="text-lemon text-xs mb-3">PROJECT 04</p>
+          <h3 class="text-xl font-bold mb-3">Website Design</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            A responsive website concept using typography,
+            colour and layout to communicate information effectively.
+          </p>
+          <p class="text-gray-400 text-xs mt-4">
+            Skills: Web Design, Responsive Design, Accessibility
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="px-8 md:px-10 py-12 border-t border-gray-700">
+      <h2 class="section-title">Skills & Design Tools.</h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+        <div class="content-card text-center">
+          <h3 class="text-lemon font-bold">UX Research</h3>
+          <p class="text-xs text-gray-400 mt-2">User needs and testing</p>
+        </div>
+
+        <div class="content-card text-center">
+          <h3 class="text-lemon font-bold">UI Design</h3>
+          <p class="text-xs text-gray-400 mt-2">Visual interfaces</p>
+        </div>
+
+        <div class="content-card text-center">
+          <h3 class="text-lemon font-bold">Figma</h3>
+          <p class="text-xs text-gray-400 mt-2">Prototypes and layouts</p>
+        </div>
+
+        <div class="content-card text-center">
+          <h3 class="text-lemon font-bold">HTML & CSS</h3>
+          <p class="text-xs text-gray-400 mt-2">Web development</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DESIGN PROCESS -->
+    <section class="px-8 md:px-10 py-12 border-t border-gray-700">
+      <h2 class="section-title">My Design Approach.</h2>
+
+      <div class="grid md:grid-cols-4 gap-5">
+
+        <div>
+          <p class="text-lemon text-2xl font-display">01</p>
+          <h3 class="font-bold mt-2">Understand</h3>
+          <p class="text-gray-400 text-sm mt-2">
+            Identify the problem and understand user needs.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-lemon text-2xl font-display">02</p>
+          <h3 class="font-bold mt-2">Research</h3>
+          <p class="text-gray-400 text-sm mt-2">
+            Explore ideas and gather useful insights.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-lemon text-2xl font-display">03</p>
+          <h3 class="font-bold mt-2">Design</h3>
+          <p class="text-gray-400 text-sm mt-2">
+            Develop wireframes and visual prototypes.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-lemon text-2xl font-display">04</p>
+          <h3 class="font-bold mt-2">Improve</h3>
+          <p class="text-gray-400 text-sm mt-2">
+            Test the experience and make improvements.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACCESSIBILITY -->
+    <section id="accessibility" class="px-8 md:px-10 py-12 border-t border-gray-700">
+      <h2 class="section-title">Accessibility Check.</h2>
+
+      <p class="text-gray-300 text-sm mb-5">
+        This portfolio includes an axe-core accessibility scan.
+        Run the scan to identify potential accessibility issues.
+      </p>
+
+      <button id="axeButton"
+        class="bg-lemon text-ink px-5 py-3 rounded font-bold text-sm hover:opacity-80"
+        type="button">
+        Run accessibility scan
+      </button>
+
+      <p id="axeStatus" class="text-gray-300 text-sm mt-4" aria-live="polite">
+        Accessibility scan has not been run yet.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <footer id="contact" class="px-8 md:px-10 py-14 border-t border-gray-700">
+      <h2 class="section-title">Let's Connect.</h2>
+
+      <p class="text-gray-300 text-sm mb-5">
+        Interested in collaborating or learning more about my work?
+        I'd love to hear from you.
+      </p>
+
+      <a href="mailto:your-email@example.com"
+        class="text-lemon underline text-sm">
+        Email Me →
+      </a>
+
+      <p class="text-gray-500 text-xs mt-12">
+        © 2026 Rebecca | UX/UI Design Portfolio
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- AXE ACCESSIBILITY SCANNER -->
+  <script>
+    document.getElementById('axeButton').addEventListener('click', async function () {
+      const status = document.getElementById('axeStatus');
+
+      status.textContent = 'Loading accessibility scanner...';
+      this.disabled = true;
+
+      try {
+        if (!window.axe) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.3/axe.min.js';
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+        }
+
+        status.textContent = 'Scanning page...';
+
+        const results = await axe.run(document);
+
+        const violations = results.violations.length;
+        const passes = results.passes.length;
+
+        status.textContent =
+          'Scan complete: ' + violations +
+          ' accessibility violations and ' +
+          passes + ' passing checks.';
+
+        console.log('AXE accessibility results:', results);
+        console.table(results.violations.map(v => ({
+          issue: v.id,
+          impact: v.impact,
+          description: v.description,
+          affectedElements: v.nodes.length
+        })));
+
+        if (violations > 0) {
+          console.warn('Review the violations in the browser console.');
+        }
+      } catch (error) {
+        status.textContent =
+          'Unable to run the scan. Check your internet connection and try again.';
+        console.error(error);
+      } finally {
+        this.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
+
