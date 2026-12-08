@@ -32,6 +32,14 @@
   </script>
 
   <style>
+    html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 110px;
+}
+
   .portfolio-section {
     display: grid;
     grid-template-columns: 0.9fr 1.3fr;
@@ -257,11 +265,22 @@
     }
 
     .nav-link {
-      color: inherit;
-      text-decoration: none;
-      font-size: 13px;
-      opacity: .8;
-    }
+      color: #f7f4ef;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  padding-bottom: 5px;
+    } 
+
+
+/* Navigation active-link highlighting */
+.nav-link:hover,
+.nav-link.active {
+  color: #e5f04a !important;
+}
+
+.nav-link.active {
+  border-bottom: 2px solid #e5f04a;
+}
 
     .nav-link:hover,
     .nav-link:focus {
@@ -337,7 +356,7 @@
 
     <!-- NAVIGATION -->
     <nav aria-label="Main navigation"
-      class="flex flex-wrap justify-between items-center gap-4 px-8 py-6 border-b border-gray-700">
+      class="sticky top-0 z-50 bg-[#171717] flex flex-wrap justify-between items-center gap-4 px-8 py-6 border-b border-gray-700"> 
 
       <a href="#home" class="text-xl font-bold text-lemon">
         Thomas Shang 
@@ -354,7 +373,7 @@
 
     
 <!-- PROJECT PORTFOLIO SECTION -->
-<section class="portfolio-section">
+<section id="home" class="portfolio-section">
 
   <!-- LEFT SIDE: INTRODUCTION TEXT -->
   <div class="portfolio-intro">
