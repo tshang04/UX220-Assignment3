@@ -320,12 +320,68 @@ section[id] {
       outline-offset: 4px;
     }
 
-    @media (prefers-color-scheme: light) {
-      body {
-        background: #eef1f2;
-        color: #222;
-      }
-    }
+    
+@media (prefers-color-scheme: light) {
+  body {
+    background: #eef1f2;
+    color: #222;
+  }
+
+  .portfolio {
+    background: #f7f4ef;
+    color: #222;
+  }
+
+  nav {
+    background: #f7f4ef !important;
+    border-color: #cccccc !important;
+  }
+
+  nav > a {
+    color: #315f66 !important;
+  }
+
+  .nav-link {
+    color: #222 !important;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: #315f66 !important;
+  }
+
+  .nav-link.active {
+    border-bottom-color: #315f66;
+  }
+
+  .section-title,
+  .portfolio-intro h1 {
+    color: #315f66;
+  }
+
+  .content-card {
+    background: #ffffff;
+    border-color: #dddddd;
+  }
+
+  .portfolio .text-gray-200,
+  .portfolio .text-gray-300,
+  .portfolio .text-gray-400 {
+    color: #444444 !important;
+  }
+
+  .portfolio section:not(#home) .text-lemon,
+  .portfolio footer .text-lemon {
+    color: #315f66 !important;
+  }
+
+  .project-box:hover {
+  border-color: #315f66;
+  box-shadow: 0 12px 32px rgba(49, 95, 102, 0.45);
+  transform: translateY(-8px) scale(1.02);
+}
+
+}
 
     @media (prefers-color-scheme: dark) {
       body {
@@ -393,7 +449,7 @@ section[id] {
        rel="noopener noreferrer">
       <img
         src="images/assignment1.png"
-        alt="Preview of Assignment 1, featuring piano and swimming lesson experiences"
+        alt="Preview of Assignment 1, featuring occupational, health, social, and financial goals"
       >
       <div class="project-overlay">
         <h2>Assignment 1</h2>
@@ -409,7 +465,7 @@ section[id] {
        rel="noopener noreferrer"> 
       <img
         src="images/assignment2.png" 
-        alt="Preview of Assignment 2, featuring occupational, health, social, and financial goals"
+        alt="Preview of Assignment 2, featuring piano and swimming lesson experiences"
       >
       <div class="project-overlay">
         <h2>Assignment 2</h2>
@@ -549,22 +605,22 @@ section[id] {
 
         <div class="content-card text-center">
           <h3 class="text-lemon font-bold">UX Research</h3>
-          <p class="text-xs text-gray-400 mt-2">User needs and testing</p>
+          <p class="text-xs text-gray-400 mt-2">User Needs & Testing</p>
         </div>
 
         <div class="content-card text-center">
           <h3 class="text-lemon font-bold">UI Design</h3>
-          <p class="text-xs text-gray-400 mt-2">Visual interfaces</p>
+          <p class="text-xs text-gray-400 mt-2">Visual Interfaces</p>
         </div>
 
         <div class="content-card text-center">
           <h3 class="text-lemon font-bold">Figma</h3>
-          <p class="text-xs text-gray-400 mt-2">Prototypes and layouts</p>
+          <p class="text-xs text-gray-400 mt-2">Prototypes and Layouts</p>
         </div>
 
         <div class="content-card text-center">
           <h3 class="text-lemon font-bold">HTML & CSS</h3>
-          <p class="text-xs text-gray-400 mt-2">Web development</p>
+          <p class="text-xs text-gray-400 mt-2">Web Development</p> 
         </div>
 
       </div>
@@ -578,22 +634,14 @@ section[id] {
 
         <div>
           <p class="text-lemon text-2xl font-display">01</p>
-          <h3 class="font-bold mt-2">Understand</h3>
+          <h3 class="font-bold mt-2">Research</h3>
           <p class="text-gray-400 text-sm mt-2">
-            Identify the problem and understand user needs.
+            Understand user needs and gain useful insights.
           </p>
         </div>
 
         <div>
           <p class="text-lemon text-2xl font-display">02</p>
-          <h3 class="font-bold mt-2">Research</h3>
-          <p class="text-gray-400 text-sm mt-2">
-            Explore ideas and gather useful insights.
-          </p>
-        </div>
-
-        <div>
-          <p class="text-lemon text-2xl font-display">03</p>
           <h3 class="font-bold mt-2">Design</h3>
           <p class="text-gray-400 text-sm mt-2">
             Develop wireframes and visual prototypes.
@@ -601,10 +649,18 @@ section[id] {
         </div>
 
         <div>
-          <p class="text-lemon text-2xl font-display">04</p>
-          <h3 class="font-bold mt-2">Improve</h3>
+          <p class="text-lemon text-2xl font-display">03</p>
+          <h3 class="font-bold mt-2">Testing</h3>
           <p class="text-gray-400 text-sm mt-2">
-            Test the experience and make improvements.
+            Conduct usability testing and gather feedback. 
+          </p>
+        </div>
+
+        <div>
+          <p class="text-lemon text-2xl font-display">04</p>
+          <h3 class="font-bold mt-2">Iterate</h3>
+          <p class="text-gray-400 text-sm mt-2">
+            Monitor known issues and address all errors.
           </p>
         </div>
 
@@ -640,12 +696,12 @@ section[id] {
         I'd love to hear from you, please feel free to reach out via email! 
       </p>
 
-      <a href="mailto:your-email@example.com"
+      <a href="mailto:shan0593@mylaurier.ca"
         class="text-lemon underline text-sm">
         Email Me →
       </a>
 
-      <p class="text-gray-500 text-xs mt-12">
+      <p class="text-gray-400 text-xs mt-12"> 
         © 2026 Thomas Shang | UX/UI Design Portfolio 
       </p>
     </footer>
@@ -708,4 +764,3 @@ section[id] {
 
 </body>
 </html>
-
