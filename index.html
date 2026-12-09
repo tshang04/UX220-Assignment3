@@ -511,26 +511,40 @@ section[id] {
   </div>
 </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="px-8 md:px-10 py-14 border-t border-gray-700">
-      <h2 class="section-title">About Me</h2>
+    
+<!-- ABOUT -->
+<section id="about" class="px-8 md:px-10 py-14 border-t border-gray-700 relative">
+  <h2 class="section-title">About Me</h2>
 
-      <div class="max-w-3xl">
-        <p class="text-gray-200 leading-relaxed">
-          I'm Thomas, and I am a twenty-two year old third-year UX student interested in both UX/UI design, and creating websites that are both visually appealing and easy to navigate for all users. I am interested in how design can shape the way people interact with webpages and digital experiences. Throughout my coursework, I have been able to explore different aspects of UX/UI design, from organizing information hierarchies, to experimenting with colors, typography, and page layouts.
-        </p>
-
-        <p class="text-gray-400 leading-relaxed mt-4"> 
-       I also enjoy the
-      creative side of designing websites too, and finding ways to
-      make them easier to use. As I continue to develop my skills, I want to learn more about how to create a more enjoyable user experience. I believe that a
-      successful design should not only look appealing, but also
-      be clear, accessible, and easy for all users to navigate, no matter what their age is, how technically proficient they are, or any disabilities that they may have as well.
-      Each project gives me a chance to try new ideas, learn
-      from the design process, and improve my abilities from past, current, and future experiences. 
+  <div class="max-w-3xl">
+    <p class="text-gray-200 leading-relaxed">
+      I'm Thomas, and I am a twenty-two year old third-year UX student interested in both UX/UI design, and creating websites that are both visually appealing and easy to navigate for all users. I am interested in how design can shape the way people interact with webpages and digital experiences. Throughout my coursework, I have been able to explore different aspects of UX/UI design, from organizing information hierarchies, to experimenting with colors, typography, and page layouts.
     </p>
-      </div>
-    </section>
+
+    <p class="text-gray-400 leading-relaxed mt-4">
+      I also enjoy the creative side of designing websites too, and finding ways to make them easier to use. As I continue to develop my skills, I want to learn more about how to create a more enjoyable user experience. I believe that a successful design should not only look appealing, but also be clear, accessible, and easy for all users to navigate, no matter what their age is, how technically proficient they are, or any disabilities that they may have as well. Each project gives me a chance to try new ideas, learn from the design process, and improve my abilities from past, current, and future experiences.
+    </p>
+  </div>
+
+  <!-- PHOTO: DESKTOP -->
+  <div class="hidden lg:block absolute right-12 top-16 w-[34%] h-[360px] z-10">
+    <img
+      src="images/profile.jpg"
+      alt="Photo of me beside the waterfront with the CN Tower in the background"
+      class="w-full h-full object-cover object-[center_5%] rounded-xl shadow-lg"
+    >
+  </div>
+
+  <!-- PHOTO: MOBILE AND TABLET -->
+  <div class="lg:hidden mt-8">
+    <img
+      src="images/profile.jpg" 
+      alt="Photo of me beside the waterfront with the CN Tower in the background"
+      class="w-full max-h-[420px] object-contain rounded-xl shadow-lg"
+    >
+  </div>
+</section>
+
 
     <!-- PROJECTS -->
   <section id="projects" class="px-8 md:px-10 py-12 border-t border-gray-700">
@@ -696,8 +710,63 @@ section[id] {
         I'd love to hear from you, please feel free to reach out via email! 
       </p>
 
+
+      <!-- CONTACT FORM -->
+      <form class="max-w-xl mt-8 space-y-5">
+
+        <h3 class="text-xl font-bold">Send Me a Message!</h3>
+
+        <div>
+          <label for="contact-name" class="block text-sm mb-2">
+            Your Name
+          </label>
+          <input
+            id="contact-name"
+            type="text"
+            placeholder="Enter your name"
+            class="w-full p-3 rounded border border-gray-400 bg-white text-gray-900"
+          >
+        </div>
+
+        <div>
+          <label for="contact-email" class="block text-sm mb-2">
+            Your Email
+          </label>
+          <input
+            id="contact-email"
+            type="email"
+            placeholder="Enter your email"
+            class="w-full p-3 rounded border border-gray-400 bg-white text-gray-900"
+          >
+        </div>
+
+        <div>
+          <label for="contact-message" class="block text-sm mb-2">
+            Your Message
+          </label>
+          <textarea
+            id="contact-message"
+            rows="5"
+            placeholder="Write your message here..."
+            class="w-full p-3 rounded border border-gray-400 bg-white text-gray-900"
+          ></textarea>
+        </div>
+
+        <button
+          type="button"
+          class="bg-[#315f66] text-white px-6 py-3 rounded font-bold hover:opacity-80" 
+        >
+          Send Message →
+        </button>
+
+      </form>
+
+      <p class="text-gray-300 text-sm mt-8">
+        Alternatively, you can reach me directly via email here:
+      </p>
+
       <a href="mailto:shan0593@mylaurier.ca"
-        class="text-lemon underline text-sm">
+        class="text-lemon underline text-sm mt-5 block hover:opacity-5"> 
         Email Me →
       </a>
 
